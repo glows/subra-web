@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "subra-web",
+  "main": "dist/_worker.js/index.js",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "dist"
+  },
+  "routes": [
+    {
+      "pattern": "video.aipicks.dev",
+      "custom_domain": true
+    }
+  ]
+}

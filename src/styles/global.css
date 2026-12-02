@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #111210;
+  --color-bg-surface: #171815;
+  --color-bg-card: #1c1d1a;
+  --color-bg-elevated: #232521;
+  --color-border-subtle: #282a25;
+  --color-border-strong: #373a33;
+  --color-amber-brand: #e5a93c;
+  --color-amber-bright: #f2be5c;
+  --color-amber-soft: rgba(229, 169, 60, 0.14);
+  --color-text-primary: #f2f1ec;
+  --color-text-secondary: #a4a69e;
+  --color-text-muted: #70736b;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg-base);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(229, 169, 60, 0.28);
+    color: #fff8ea;
+  }
+}
+
+/* Warm cinema spotlight — restrained amber-gold glow, zero purple slop */
+.hero-spotlight {
+  background:
+    radial-gradient(60% 42% at 50% 0%, rgba(229, 169, 60, 0.11) 0%, rgba(229, 169, 60, 0.03) 48%, transparent 100%),
+    radial-gradient(35% 30% at 85% 15%, rgba(217, 138, 43, 0.06) 0%, transparent 100%);
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(75% 65% at 50% 25%, #000 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
